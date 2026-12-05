@@ -1,0 +1,14 @@
+# B2, building the ship (the real goal): starting as the game does (crashed on Mirr: 12 fuel, 4 iron),
+# mine, craft, build bases and upgrade the ship until the voyage planner says it would
+# survive the trip Harbor → Earth. All of the Kael system: Mirr, Tovan, Ossa, Kesh (uranium)
+# and the gas giant Brann (helium-3, needs a gas scoop).
+task: economy
+env:
+  worlds: [mirr, tovan, ossa, kesh, brann]
+  start: mirr
+  goal: voyage
+  max_steps: 1500
+train:
+  total_timesteps: 3_000_000
+  n_envs: 8
+  checkpoint_every: 250_000

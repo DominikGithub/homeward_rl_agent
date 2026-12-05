@@ -1,0 +1,17 @@
+# A1, flying (easy): start 120–400 units from Tovan, roughly co-moving with it.
+# Learn to point at it, get into its dashed ring, and press L.
+task: flight
+env:
+  start: mirr
+  targets: [tovan]
+  spawn: near
+  near_dist: [120, 400]
+  near_dv: 15
+  t0_max: 1000
+  fuel: 100
+  frame_skip: 4
+  max_steps: 300          # 300 × 0.2 = 60 days
+train:
+  total_timesteps: 1_000_000
+  n_envs: 8
+  checkpoint_every: 100_000

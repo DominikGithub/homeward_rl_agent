@@ -1,0 +1,14 @@
+# B1, building the ship (easy): learn the basic loop on Mirr alone.
+# Mine, found a base, build a smelter and a fabricator, craft plates and circuits,
+# install 8 module levels.
+task: economy
+env:
+  worlds: [mirr]
+  start: mirr
+  goal: upgrades
+  goal_count: 8
+  max_steps: 200
+train:
+  total_timesteps: 300_000
+  n_envs: 8
+  checkpoint_every: 100_000

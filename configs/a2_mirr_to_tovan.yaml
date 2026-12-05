@@ -1,0 +1,16 @@
+# A2, flying (the real task): start in the parking orbit above Mirr with a full tank,
+# fly the transfer to Tovan and land. Day 0–1000 is random, so the planets are in
+# different places (and some days call for waiting for a launch window).
+task: flight
+env:
+  start: mirr
+  targets: [tovan]
+  spawn: park
+  t0_max: 1000
+  fuel: 100
+  frame_skip: 4
+  max_steps: 750          # 750 × 0.2 = 150 days
+train:
+  total_timesteps: 5_000_000
+  n_envs: 8
+  checkpoint_every: 250_000

@@ -1,0 +1,16 @@
+# Stable-Baselines3 PPO hyperparameters: these ARE the library defaults, written out so you
+# can see and tune them. Every config file includes this block (copy & edit to change).
+ppo:
+  learning_rate: 3.0e-4   # Adam step size
+  n_steps: 2048           # steps collected PER ENV before each update (rollout = n_steps × n_envs)
+  batch_size: 64          # minibatch size for the gradient steps
+  n_epochs: 10            # passes over each rollout
+  gamma: 0.99             # discount: how much future reward counts (also used by the reward shaping)
+  gae_lambda: 0.95        # bias/variance trade-off of the advantage estimate (GAE)
+  clip_range: 0.2         # PPO's trust region: max policy change per update
+  ent_coef: 0.0           # entropy bonus: >0 keeps exploring longer
+  vf_coef: 0.5            # weight of the value-function loss
+  max_grad_norm: 0.5      # gradient clipping
+  target_kl: null         # stop an update early if the policy moves too far (off by default)
+  policy_kwargs:
+    net_arch: {pi: [64, 64], vf: [64, 64]}   # two hidden layers of 64 for actor and critic

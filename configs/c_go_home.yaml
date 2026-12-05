@@ -1,0 +1,30 @@
+# C, going home (the final scenario): everything up to the trip home. Crashed on Mirr, with every world of the
+# Andara galaxy in reach (so every material and every ship module can be had): mine, craft,
+# build, upgrade, send robot probes ahead to the rogue worlds of the Long Dark, fly to Harbor,
+# and decide when to launch for Earth. The launch is scored: arriving at all counts most (+100,
+# or -50 if the ship wouldn't make it), then up to +10 each for a short trip, a low dose, food
+# left, a fuel reserve for a second landing approach, and hull left. Building longer costs game
+# days, so the agent has to decide when the ship is good enough.
+task: economy
+env:
+  worlds: [mirr, tovan, ossa, brann, kesh,      # Kael (start): ice, iron, silicon, carbon, uranium (thin), helium-3
+           cinder, ashar, velm,                 # Serrat: uranium, silicon, helium-3
+           vitra, hesk, nim,                    # Ilun: crystal (high radiation at Vitra), helium-3
+           harbor, thule]                       # Lastlight: the voyage starts at Harbor
+  probe_targets: [wanderer, hollow, ember]      # rogue worlds on the way to Earth
+  start: mirr
+  goal: arrival
+  max_steps: 4000
+  max_days: 5000
+  # arrival scores: weights (all equal to start with) and what counts as "good"
+  w_time: 10
+  w_health: 10
+  w_food: 10
+  w_reserve: 10
+  w_hull: 10
+  eta_ref: 1000      # time score: 1 - trip days / 1000
+  food_ref: 30       # food score: rations left / 30 (30 rations = 300 days in deep space)
+train:
+  total_timesteps: 10_000_000
+  n_envs: 8
+  checkpoint_every: 500_000
